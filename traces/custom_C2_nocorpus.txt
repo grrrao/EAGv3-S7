@@ -1,0 +1,47 @@
+
+══════════════════════════════════════════════════════════════════════════════
+run 911dd6c3  ─  query: How do these papers try to keep a model from confidently making things up?
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_pdf', 'search_knowledge']
+
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   3 hits
+[perception]    ○ g:306ea065 — Query the existing knowledge base for methods to prevent AI model hallucination
+[perception]    ○ g:f873b552 — Answer the question about how papers try to keep a model from confidently making things up
+[decision]      TOOL_CALL: search_knowledge({"k": 5, "query": "prevent AI model hallucination methods"})
+[action]        → {   "id": "mem:856af98a",   "descriptor": "Methods to prevent AI model hallucination in papers",   "source": "user_query",   "chunk_preview": "",   "metadata": {     "raw": "How do these papers try to...
+
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   4 hits
+[perception]    ✓ g:306ea065 — Query the existing knowledge base for methods to prevent AI model hallucination
+[perception]    ○ g:f873b552 — Answer the question about how papers try to keep a model from confidently making things up  attach=art:c6ab417ce10c2e13
+[attach]        art:c6ab417ce10c2e13 (11376 bytes)
+[decision]      TOOL_CALL: web_search({"query": "methods to prevent AI model hallucination"})
+[action]        → [artifact art:fcaef380012d99fb, 9761 bytes] preview: {   "title": "Understanding and Mitigating AI Hallucination | DigitalOcean",   "url": "https://www.digitalocean.com/resources/articles/ai-hallucina...   +art:fcaef380012d99fb
+
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   5 hits
+[perception]    ✓ g:306ea065 — Query the existing knowledge base for methods to prevent AI model hallucination
+[perception]    ○ g:f873b552 — Answer the question about how papers try to keep a model from confidently making things up  attach=art:c6ab417ce10c2e13
+[attach]        art:c6ab417ce10c2e13 (11376 bytes)
+[decision]      ANSWER: Papers try to keep a model from confidently making things up, a phenomenon known as hallucination, through various methods primarily focused on controlled adaptation and optimization of the model's pa...
+
+─── iter 4 ─────────────────────────────────────────────
+[memory.read]   5 hits
+[perception]    ✓ g:306ea065 — Query the existing knowledge base for methods to prevent AI model hallucination
+[perception]    ✓ g:f873b552 — Answer the question about how papers try to keep a model from confidently making things up
+
+[done] all 2 goals satisfied
+
+══════════════════════════════════════════════════════════════════════════════
+FINAL: Papers try to keep a model from confidently making things up, a phenomenon known as hallucination, through various methods primarily focused on controlled adaptation and optimization of the model's parameters.
+
+One approach is **Parameter-Efficient Fine-Tuning (PEFT)**, where only a small subset of a model's parameters are updated during the fine-tuning process, while the majority are "frozen." This technique helps adapt a fixed-size model to a new task without drastically altering its core learned features, thereby reducing the risk of introducing new errors or confident fabrications.
+
+Another method involves **Domain-Aware Fine-Tuning (DAFT)**, which enhances a neural network's adaptability and performance by optimizing batch normalization layers and minimizing overall network modification. This leads to smaller relative changes in parameters, helping to preserve the integrity of pre-trained features and prevent distortion that could lead to confident but incorrect outputs.
+
+Techniques like **quantization**, such as AWQ and GPTQ, are used to accelerate LLM inference by converting weights and activations to lower bit integers. While primarily for efficiency, these post-training methods aim to maintain model accuracy with minimal loss, which indirectly contributes to more reliable outputs by ensuring the model's learned representations are preserved even with reduced precision.
+
+Finally, strategies involving **freezing and unfreezing specific layers** during fine-tuning are employed. This allows for targeted adjustments: pre-trained layers can be kept intact to retain general knowledge, while new layers or a select percentage of deeper layers are unfrozen and trained with a lower learning rate. This careful approach prevents large weight shifts that could "destroy useful pre-trained features" and lead to the model generating confident but inaccurate information.
+══════════════════════════════════════════════════════════════════════════════
+

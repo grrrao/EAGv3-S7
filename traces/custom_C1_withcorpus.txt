@@ -1,0 +1,31 @@
+
+══════════════════════════════════════════════════════════════════════════════
+run 87fa82ac  ─  query: Across these papers, how can you specialise a giant pretrained network for a new task while touching only a tiny fraction of its weights?
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_pdf', 'search_knowledge']
+
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ○ g:899b5bf1 — Query the existing knowledge base for methods to specialise large pretrained networks by modifying a small fraction of weights
+[perception]    ○ g:bb13ee4a — Synthesise an answer based on the retrieved information
+[decision]      ANSWER: **Methods for specializing large pretrained networks by changing only a small fraction of their weights (as captured in the current knowledge base):**
+
+1. **Adapter‑style modules** – Insert tiny bottl...
+
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:899b5bf1 — Query the existing knowledge base for methods to specialise large pretrained networks by modifying a small fraction of weights
+[perception]    ○ g:bb13ee4a — Synthesise an answer based on the retrieved information
+[decision]      ANSWER: Methods for specializing large pretrained networks by changing only a small fraction of their weights include bottleneck adapters and Projected Attention Layers (PALs), which are described as smaller ...
+
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:899b5bf1 — Query the existing knowledge base for methods to specialise large pretrained networks by modifying a small fraction of weights
+[perception]    ✓ g:bb13ee4a — Synthesise an answer based on the retrieved information
+
+[done] all 2 goals satisfied
+
+══════════════════════════════════════════════════════════════════════════════
+FINAL: Methods for specializing large pretrained networks by changing only a small fraction of their weights include bottleneck adapters and Projected Attention Layers (PALs), which are described as smaller layers that still perform well. These approaches are used for parameter-efficient transfer learning. Additionally, multi-task pre-training allows models to adapt to new tasks without significant interference. Fine-tuning is another common method to translate quality improvements from pre-training to downstream tasks. For models like T5, span corruption preprocessing is used, and while fine-tuning can overcome "unnatural" tendencies, adjusting decoder priors through prompts alone is more challenging. Other techniques to handle long documents with pretrained transformers include truncating documents, chunking them into smaller segments, and combining activations from these chunks with task-specific models.
+══════════════════════════════════════════════════════════════════════════════
+

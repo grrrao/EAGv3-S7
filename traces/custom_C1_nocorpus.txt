@@ -1,0 +1,54 @@
+
+══════════════════════════════════════════════════════════════════════════════
+run 54498d96  ─  query: Across these papers, how can you specialise a giant pretrained network for a new task while touching only a tiny fraction of its weights?
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_pdf', 'search_knowledge']
+
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   1 hits
+[perception]    ○ g:eee226ec — Discover methods for specializing giant pretrained networks with minimal weight changes
+[perception]    ○ g:d9a804ad — Extract specific techniques that involve touching only a tiny fraction of weights
+[perception]    ○ g:2b0ec403 — Synthesize an answer describing how to specialize giant pretrained networks while touching only a tiny fraction of its weights
+[decision]      TOOL_CALL: web_search({"query": "specializing giant pretrained networks minimal weight changes"})
+[action]        → [artifact art:c6ab417ce10c2e13, 11376 bytes] preview: {   "title": "ScaleNet: Scaling up Pretrained Neural Networks with Incremental Parameters",   "url": "https://arxiv.org/html/2510.18431v1",   "sni...   +art:c6ab417ce10c2e13
+
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   2 hits
+[perception]    ✓ g:eee226ec — Discover methods for specializing giant pretrained networks with minimal weight changes
+[perception]    ○ g:d9a804ad — Extract specific techniques that involve touching only a tiny fraction of weights  attach=art:c6ab417ce10c2e13
+[perception]    ○ g:2b0ec403 — Synthesize an answer describing how to specialize giant pretrained networks while touching only a tiny fraction of its weights
+[attach]        art:c6ab417ce10c2e13 (11376 bytes)
+[decision]      ANSWER: Several techniques involve modifying only a tiny fraction of weights in large neural networks:
+
+*   **Parameter-Efficient Fine-Tuning (PEFT)**: This approach updates only a small subset of parameters ...
+
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   2 hits
+[perception]    ✓ g:eee226ec — Discover methods for specializing giant pretrained networks with minimal weight changes
+[perception]    ✓ g:d9a804ad — Extract specific techniques that involve touching only a tiny fraction of weights
+[perception]    ○ g:2b0ec403 — Synthesize an answer describing how to specialize giant pretrained networks while touching only a tiny fraction of its weights  attach=art:c6ab417ce10c2e13
+[attach]        art:c6ab417ce10c2e13 (11376 bytes)
+[decision]      ANSWER: Specializing giant pretrained networks while modifying only a tiny fraction of their weights can be achieved through several techniques.
+
+One prominent approach is **Parameter-Efficient Fine-Tuning (P...
+
+─── iter 4 ─────────────────────────────────────────────
+[memory.read]   2 hits
+[perception]    ✓ g:eee226ec — Discover methods for specializing giant pretrained networks with minimal weight changes
+[perception]    ✓ g:d9a804ad — Extract specific techniques that involve touching only a tiny fraction of weights
+[perception]    ✓ g:2b0ec403 — Synthesize an answer describing how to specialize giant pretrained networks while touching only a tiny fraction of its weights
+
+[done] all 3 goals satisfied
+
+══════════════════════════════════════════════════════════════════════════════
+FINAL: Specializing giant pretrained networks while modifying only a tiny fraction of their weights can be achieved through several techniques.
+
+One prominent approach is **Parameter-Efficient Fine-Tuning (PEFT)**. PEFT methods focus on adapting a fixed-size model to a new task by updating only a small subset of its parameters, often freezing the majority of the original weights. This significantly reduces memory requirements and computational costs compared to full fine-tuning, where all model weights are updated. Techniques like LoRA (Low-Rank Adaptation) can drastically reduce the number of trainable parameters, sometimes by as much as 10,000 times.
+
+Another method, **ScaleNet**, addresses model *expansion* rather than just task adaptation. It enables efficient scaling of pretrained models by inserting additional layers that reuse pretrained parameters while incorporating minimal adjustment parameters via parallel adapter modules. This allows for architectural changes and performance enhancement without a proportional increase in the total number of parameters.
+
+**Domain-Aware Fine-Tuning (DAFT)** is a technique designed to enhance adaptability and performance by minimizing network modification. It achieves this by aligning batch normalization layers with the target domain, leading to significantly smaller relative changes in parameters across all layers compared to traditional fine-tuning.
+
+Furthermore, **quantization methods** like AWQ and GPTQ can specialize networks by reducing the precision of their weights (e.g., from 16-bit to 4-bit or 8-bit). While not directly "training" new weights, these post-training techniques effectively modify the existing weights to a lower bit-width, which can accelerate inference and reduce memory footprint with minimal accuracy loss. GPTQ, for instance, can quantize massive models to 3-4 bits per weight in a one-shot manner, without requiring retraining or iterative fine-tuning, by using a small calibration dataset to estimate Hessians and apply greedy compensation logic.
+══════════════════════════════════════════════════════════════════════════════
+

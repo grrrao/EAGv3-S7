@@ -1,0 +1,30 @@
+
+══════════════════════════════════════════════════════════════════════════════
+run 94e1c819  ─  query: How do these papers try to keep a model from confidently making things up?
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_pdf', 'search_knowledge']
+
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ○ g:d47c94b7 — Query the existing knowledge base for how papers prevent models from making things up
+[perception]    ○ g:d225294a — Synthesise an answer based on the retrieved information
+[decision]      TOOL_CALL: search_knowledge({"query": "prevent hallucinations making things up factual accuracy", "k": 5})
+[action]        → {   "id": "mem:7463c9cb",   "descriptor": "[sandbox:corpus/2005_11401_retrieval-augmented_generation_rag.pdf chunk 11/31] alone. Table 3 shows some generated answers from our models. Qualitatively, we...
+
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:d47c94b7 — Query the existing knowledge base for how papers prevent models from making things up
+[perception]    ○ g:d225294a — Synthesise an answer based on the retrieved information
+[decision]      ANSWER: Model-generated text can be identified by inaccuracies, repetition, non sequiturs, and unusual phrasings, as models may lack access to specific facts. To improve model quality, strategies include trai...
+
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:d47c94b7 — Query the existing knowledge base for how papers prevent models from making things up
+[perception]    ✓ g:d225294a — Synthesise an answer based on the retrieved information
+
+[done] all 2 goals satisfied
+
+══════════════════════════════════════════════════════════════════════════════
+FINAL: Model-generated text can be identified by inaccuracies, repetition, non sequiturs, and unusual phrasings, as models may lack access to specific facts. To improve model quality, strategies include training longer with larger batches and more data, removing the next sentence prediction objective, training on longer sequences, and dynamically changing masking patterns. Deduplicating documents and removing benchmark dataset text also help prevent overfitting. Retrieval-Augmented Generation (RAG) models, for example, demonstrate reduced hallucination, increased factual correctness, and greater output diversity. While humans attempt to detect machine-generated content, automatic discriminators like GROVER and GLTR are often more successful.
+══════════════════════════════════════════════════════════════════════════════
+
